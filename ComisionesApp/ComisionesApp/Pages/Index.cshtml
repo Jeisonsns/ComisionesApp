@@ -1,0 +1,60 @@
+@page
+@model ComisionesApp.Pages.IndexModel
+
+<!DOCTYPE html>
+<html lang='es'>
+<head>
+    <meta charset='utf-8' />
+    <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+    <title>Calculadora de Comisiones</title>
+    <link rel='stylesheet' href='https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css' />
+</head>
+<body class='bg-light'>
+<div class='container py-5' style='max-width:520px'>
+    <h1 class='h4 mb-1'>Calculadora de comisiones</h1>
+    <p class='text-muted mb-4'>Ingresa tus ventas del mes y selecciona tu pais de operacion.</p>
+
+    <form method='post' class='card p-4 shadow-sm'>
+        <div class='mb-3'>
+            <label asp-for='Solicitud.MontoVentas' class='form-label'>Monto de ventas (USD)</label>
+            <input asp-for='Solicitud.MontoVentas' class='form-control' placeholder='Ej. 5000' />
+            <span asp-validation-for='Solicitud.MontoVentas' class='text-danger small'></span>
+        </div>
+
+        <div class='mb-4'>
+            <label asp-for='Solicitud.Pais' class='form-label'>Pais de operacion</label>
+            <select asp-for='Solicitud.Pais' asp-items='Model.Paises' class='form-select'>
+                <option value=''>-- Selecciona un pais --</option>
+            </select>
+            <span asp-validation-for='Solicitud.Pais' class='text-danger small'></span>
+        </div>
+
+        <button type='submit' class='btn btn-primary w-100'>Calcular comision</button>
+    </form>
+
+    @if (Model.ComisionCalculada.HasValue)
+    {
+        <div class='card mt-4 p-4 shadow-sm border-success'>
+            <h2 class='h6 text-muted mb-3'>Resultado</h2>
+            <div class='d-flex justify-content-between mb-2'>
+                <span>Monto de ventas</span>
+                <strong>@Model.Solicitud.MontoVentas.ToString("C")</strong>
+            </div>
+            <div class='d-flex justify-content-between mb-2'>
+                <span>Pais</span>
+                <strong>@Model.Solicitud.Pais</strong>
+            </div>
+            <div class='d-flex justify-content-between mb-3'>
+                <span>Tasa aplicada</span>
+                <strong>@((Model.TasaAplicada!.Value * 100).ToString("0"))%</strong>
+            </div>
+            <hr />
+            <div class='d-flex justify-content-between'>
+                <span class='fw-bold'>Comision total</span>
+                <span class='fs-5 fw-bold text-success'>@Model.ComisionCalculada.Value.ToString("C")</span>
+            </div>
+        </div>
+    }
+</div>
+</body>
+</html>
